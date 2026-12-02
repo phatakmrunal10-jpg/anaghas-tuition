@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Inquiry | Anagha's Tuition</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Merriweather:wght@700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Sticky Top Navigation -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="./index.html" class="brand-name">Anagha's Tuition</a>
+            <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false">Menu</button>
+            <nav id="primary-nav" class="primary-nav">
+                <ul class="nav-list">
+                    <li><a href="./index.html" class="nav-link">Home</a></li>
+                    <li><a href="./courses.html" class="nav-link">Subjects &amp; Fees</a></li>
+                    <li><a href="./about.html" class="nav-link">About</a></li>
+                    <li><a href="./contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Contact &amp; Admission Inquiry</h1>
+                <p>Call directly, message on WhatsApp, or send your details using the form below.</p>
+            </div>
+        </section>
+
+        <!-- Contact Details & Form Section -->
+        <section class="section-block">
+            <div class="container two-col-grid">
+                <!-- Left Column: Direct Info -->
+                <div class="info-card">
+                    <h2>Direct Contact Information</h2>
+                    <p><strong>Tuition Center:</strong> Anagha's Tuition</p>
+                    <p><strong>Address:</strong> At Post Mithbav, Near High School, Devgad, Sindhudurg, Maharashtra</p>
+                    <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919405267847">+91 94052 67847</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:anaghaphatak2@gmail.com">anaghaphatak2@gmail.com</a></p>
+                    <p><strong>Class Days:</strong> Monday to Saturday (Closed Sunday)</p>
+
+                    <div class="contact-actions">
+                        <a href="tel:+919405267847" class="btn btn-primary">Call Now</a>
+                        <a href="https://wa.me" target="_blank" class="btn btn-secondary">WhatsApp Us</a>
+                    </div>
+
+                    <div class="map-box">
+                        <h3>Location Map</h3>
+                        <p>Find Mithbav, Devgad easily on Google Maps:</p>
+                        <a href="https://google.com" target="_blank" class="map-link">Open Location in Google Maps &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Admission Inquiry Form -->
+                <div class="info-card">
+                    <h2>Send an Admission Inquiry</h2>
+                    <p>Fill out this short form and we will call you back with batch availability.</p>
+
+                    <form id="contact-form" action="mailto:anaghaphatak2@gmail.com" method="post">
+                        <div class="form-group">
+                            <label for="parent-name">Parent's Full Name *</label>
+                            <input type="text" id="parent-name" name="parentName" required minlength="2" maxlength="60">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone-number">Phone / WhatsApp Number *</label>
+                            <input type="text" id="phone-number" name="phoneNumber" required minlength="10" maxlength="15">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parent-email">Email Address (Optional)</label>
+                            <input type="email" id="parent-email" name="parentEmail">
+                        </div>
+
+                        <div class="form-group">
+                            <p class="field-label">Student's Standard Group *</p>
+                            <div class="choice-row">
+                                <label class="choice-item">
+                                    <input type="radio" name="standardGroup" value="Std 3-5 (₹250/month)" required> Std 3–5 (₹250)
+                                </label>
+                                <label class="choice-item">
+                                    <input type="radio" name="standardGroup" value="Std 6-8 (₹350/month)"> Std 6–8 (₹350)
+                                </label>
+                                <label class="choice-item">
+                                    <input type="radio" name="standardGroup" value="Std 9 (₹400/month)"> Std 9 (₹400)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <p class="field-label">Subjects Needed</p>
+                            <div class="choice-row">
+                                <label class="choice-item">
+                                    <input type="checkbox" name="subjects" value="English" checked> English
+                                </label>
+                                <label class="choice-item">
+                                    <input type="checkbox" name="subjects" value="Science" checked> Science
+                                </label>
+                                <label class="choice-item">
+                                    <input type="checkbox" name="subjects" value="Mathematics" checked> Mathematics
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-note">Short Question or Preferred Batch (Optional)</label>
+                            <input type="text" id="student-note" name="studentNote" maxlength="150">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                    </form>
+
+                    <!-- Validation / Confirmation Output -->
+                    <div id="form-feedback" class="form-feedback"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>Anagha's Tuition</h3>
+                <p>Affordable coaching in English, Science, and Mathematics for Standards 3 to 9.</p>
+                <p>Address: At Post Mithbav, Near High School, Devgad, Sindhudurg, Maharashtra</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./courses.html">Subjects &amp; Fees</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Get in Touch</h3>
+                <p>Phone: <a href="tel:+919405267847">+91 94052 67847</a></p>
+                <p>Email: <a href="mailto:anaghaphatak2@gmail.com">anaghaphatak2@gmail.com</a></p>
+                <p><a href="https://wa.me" target="_blank">Message on WhatsApp</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Anagha's Tuition. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
