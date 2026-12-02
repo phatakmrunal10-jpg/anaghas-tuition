@@ -1,90 +1,560 @@
-document.addEventListener("DOMContentLoaded", function () {
-    // 1. Mobile Navigation Menu Toggle
-    const menuToggle = document.getElementById("menu-toggle");
-    const primaryNav = document.getElementById("primary-nav");
+/* ==========================================================================
+   COLOR PALETTE: SAGE & MOSS (No White, No Cream)
+   - Page Background:      #DCE5DF (Soft Sage Mist)
+   - Card / Alt Surface:   #C7D5CC (Muted Fern)
+   - Primary Brand Color:  #18362D (Deep Forest Green)
+   - Accent CTA Color:     #C85A32 (Warm Terracotta)
+   - Accent Hover Color:   #A84623 (Deep Rust)
+   - Body Text Color:      #14241E (Dark Pine Ink)
+   - Muted Border Color:   #9EB3A6 (Sage Border)
+   - Light Text on Dark:   #E6EFEA (Pale Mist)
+   ========================================================================== */
 
-    if (menuToggle && primaryNav) {
-        menuToggle.addEventListener("click", function () {
-            primaryNav.classList.toggle("open");
-            const isExpanded = primaryNav.classList.contains("open");
-            menuToggle.setAttribute("aria-expanded", String(isExpanded));
-        });
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #DCE5DF;
+    color: #14241E;
+    font-family: "Work Sans", Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    color: #18362D;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 16px;
+    max-width: 60ch;
+}
+
+a {
+    color: #18362D;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Sticky Header & Navigation */
+.site-header {
+    position: sticky;
+    top: 0;
+    background-color: #18362D;
+    color: #E6EFEA;
+    padding: 16px 0;
+    border-bottom: 4px solid #C85A32;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.brand-name {
+    color: #E6EFEA;
+    text-decoration: none;
+    font-family: "Merriweather", Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.menu-toggle {
+    background-color: #C85A32;
+    color: #E6EFEA;
+    border: none;
+    padding: 8px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.primary-nav {
+    display: none;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.primary-nav.open {
+    display: block;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    display: block;
+    color: #E6EFEA;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #C85A32;
+    color: #E6EFEA;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: #C85A32;
+    color: #E6EFEA;
+    border-color: #C85A32;
+}
+
+.btn-primary:hover {
+    background-color: #A84623;
+    border-color: #A84623;
+}
+
+.btn-secondary {
+    background-color: #C7D5CC;
+    color: #18362D;
+    border-color: #18362D;
+}
+
+.btn-secondary:hover {
+    background-color: #18362D;
+    color: #E6EFEA;
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: #18362D;
+    color: #E6EFEA;
+    padding: 52px 0;
+    border-bottom: 4px solid #C85A32;
+}
+
+.hero-section h1 {
+    color: #E6EFEA;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    margin-bottom: 24px;
+    color: #C7D5CC;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-media {
+    background-color: #C7D5CC;
+    padding: 16px;
+    border: 2px solid #9EB3A6;
+    border-radius: 8px;
+    color: #14241E;
+}
+
+.image-caption {
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 0;
+    color: #18362D;
+    font-weight: 600;
+}
+
+/* Page Header (Subpages) */
+.page-header {
+    background-color: #18362D;
+    color: #E6EFEA;
+    padding: 40px 0;
+    border-bottom: 4px solid #C85A32;
+}
+
+.page-header h1 {
+    color: #E6EFEA;
+}
+
+.page-header p {
+    margin-bottom: 0;
+    font-size: 18px;
+    color: #C7D5CC;
+}
+
+/* Sections & Cards */
+.section-block {
+    padding: 48px 0;
+}
+
+.section-alt {
+    background-color: #C7D5CC;
+    border-top: 1px solid #9EB3A6;
+    border-bottom: 1px solid #9EB3A6;
+}
+
+.section-title {
+    margin-bottom: 10px;
+}
+
+.section-intro {
+    margin-bottom: 28px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+.info-card {
+    background-color: #C7D5CC;
+    padding: 24px;
+    border: 1px solid #9EB3A6;
+    border-top: 4px solid #18362D;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(20, 36, 30, 0.1);
+}
+
+.section-alt .info-card {
+    background-color: #DCE5DF;
+}
+
+.info-card:hover {
+    border-top-color: #C85A32;
+}
+
+.info-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Interactive Fee Checker */
+.checker-box {
+    background-color: #DCE5DF;
+    padding: 24px;
+    border: 1px solid #9EB3A6;
+    border-radius: 8px;
+}
+
+.checker-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background-color: #C7D5CC;
+    color: #18362D;
+    border: 2px solid #18362D;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #18362D;
+    color: #E6EFEA;
+}
+
+.fee-result-card {
+    background-color: #C7D5CC;
+    padding: 20px;
+    border-left: 5px solid #C85A32;
+    border-radius: 6px;
+}
+
+.fee-highlight {
+    font-size: 20px;
+    font-weight: 700;
+    color: #C85A32;
+}
+
+/* Lists */
+.clean-list,
+.ordered-list {
+    padding-left: 20px;
+    margin-bottom: 16px;
+}
+
+.clean-list li,
+.ordered-list li {
+    margin-bottom: 8px;
+}
+
+/* Tables */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #DCE5DF;
+    margin-top: 10px;
+}
+
+.fee-table th,
+.fee-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border: 1px solid #9EB3A6;
+}
+
+.fee-table thead th {
+    background-color: #18362D;
+    color: #E6EFEA;
+}
+
+.fee-table tbody tr:nth-of-type(even) {
+    background-color: #C7D5CC;
+}
+
+.fee-table tfoot td {
+    background-color: #C7D5CC;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Contact Page Elements */
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.map-box {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #9EB3A6;
+}
+
+.map-link {
+    font-weight: 700;
+    color: #C85A32;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label,
+.field-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"] {
+    width: 94%;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-family: "Work Sans", Arial, sans-serif;
+    background-color: #DCE5DF;
+    color: #14241E;
+    border: 1px solid #18362D;
+    border-radius: 4px;
+}
+
+.choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.choice-item {
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.form-feedback {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    display: none;
+}
+
+.form-feedback.show-error {
+    display: block;
+    background-color: #E4C3B8;
+    color: #6E1F0C;
+    border: 1px solid #C85A32;
+}
+
+.form-feedback.show-success {
+    display: block;
+    background-color: #B4CCB9;
+    color: #14241E;
+    border: 1px solid #18362D;
+}
+
+/* CTA Banner */
+.cta-banner {
+    background-color: #18362D;
+    color: #E6EFEA;
+    padding: 44px 0;
+    text-align: center;
+}
+
+.cta-banner h2 {
+    color: #E6EFEA;
+}
+
+.cta-banner p {
+    margin: 0 auto 22px auto;
+}
+
+/* Footer */
+.site-footer {
+    background-color: #14241E;
+    color: #E6EFEA;
+    padding-top: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 32px;
+}
+
+.site-footer h3 {
+    color: #E6EFEA;
+}
+
+.site-footer a {
+    color: #C7D5CC;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2A4239;
+    text-align: center;
+    padding: 16px 0;
+    font-size: 14px;
+}
+
+.footer-bottom p {
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES (Mobile-First: min-width)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 42px;
     }
 
-    // 2. Interactive Fee & Syllabus Checker (Home Page)
-    const feeData = {
-        primary: {
-            heading: "Primary Section (Standards 3, 4 & 5)",
-            fee: "Monthly Fee: ₹250",
-            subjects: "Subjects: English, Science, and Mathematics",
-            focus: "Weekly Focus: Basic English reading, neat handwriting, foundational tables, and Saturday revision tests."
-        },
-        middle: {
-            heading: "Middle Section (Standards 6, 7 & 8)",
-            fee: "Monthly Fee: ₹350",
-            subjects: "Subjects: English, Science, and Mathematics",
-            focus: "Weekly Focus: Grammar and paragraph writing, Science diagrams, step-by-step Maths, and weekly tests."
-        },
-        high: {
-            heading: "High School Section (Standard 9)",
-            fee: "Monthly Fee: ₹400",
-            subjects: "Subjects: English, Science, and Mathematics",
-            focus: "Weekly Focus: Exam-style answer writing, syllabus vocabulary mastery, algebra/geometry drills, and weekly tests."
-        }
-    };
-
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const resultHeading = document.getElementById("result-heading");
-    const resultFee = document.getElementById("result-fee");
-    const resultSubjects = document.getElementById("result-subjects");
-    const resultFocus = document.getElementById("result-focus");
-
-    if (filterButtons.length > 0 && resultHeading) {
-        for (let i = 0; i < filterButtons.length; i++) {
-            filterButtons[i].addEventListener("click", function (e) {
-                const selectedGroup = e.currentTarget.getAttribute("data-group");
-                const info = feeData[selectedGroup];
-
-                // Remove active class from all buttons
-                for (let j = 0; j < filterButtons.length; j++) {
-                    filterButtons[j].classList.remove("active");
-                }
-                e.currentTarget.classList.add("active");
-
-                // Update card text safely using textContent
-                if (info) {
-                    resultHeading.textContent = info.heading;
-                    resultFee.textContent = info.fee;
-                    resultSubjects.textContent = info.subjects;
-                    resultFocus.textContent = info.focus;
-                }
-            });
-        }
+    .menu-toggle {
+        display: none;
     }
 
-    // 3. Contact Form Validation (Contact Page)
-    const contactForm = document.getElementById("contact-form");
-    const formFeedback = document.getElementById("form-feedback");
-
-    if (contactForm && formFeedback) {
-        contactForm.addEventListener("submit", function () {
-            const parentNameInput = document.getElementById("parent-name");
-            const phoneInput = document.getElementById("phone-number");
-
-            const nameValue = parentNameInput.value.trim();
-            const phoneValue = phoneInput.value.trim();
-
-            formFeedback.classList.remove("show-error");
-            formFeedback.classList.remove("show-success");
-
-            if (nameValue.length < 2 || phoneValue.length < 10) {
-                formFeedback.textContent = "Please enter a valid parent name and 10-digit phone number.";
-                formFeedback.classList.add("show-error");
-            } else {
-                formFeedback.textContent = "Thank you, " + nameValue + "! Opening your email app to send the inquiry.";
-                formFeedback.classList.add("show-success");
-            }
-        });
+    .primary-nav {
+        display: block;
+        width: auto;
+        margin-top: 0;
     }
-});
-  
+
+    .nav-list {
+        flex-direction: row;
+        gap: 16px;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .two-col-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1.2fr 1fr;
+    }
+}
